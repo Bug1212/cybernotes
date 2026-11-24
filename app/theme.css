@@ -12,9 +12,8 @@
 
 /* Elements that only exist in one look. Classic shows .cn-only-classic;
    Colorful shows .cn-only-colorful (display:revert restores each element's own default). */
-.cn-only-colorful { display: none; }
-[data-theme="colorful"] .cn-only-classic { display: none; }
-[data-theme="colorful"] .cn-only-colorful { display: revert; }
+html:not([data-theme="colorful"]) .cn-only-colorful { display: none !important; }
+[data-theme="colorful"] .cn-only-classic { display: none !important; }
 
 /* ---------- Colorful palette: applied when <html data-theme="colorful"> ---------- */
 [data-theme="colorful"] {
