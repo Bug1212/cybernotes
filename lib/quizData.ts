@@ -1,6 +1,5 @@
 import { GLOSSARY } from "./glossaryData";
-import { MORE_QUESTIONS } from "./quizDataMore";
-
+import { MORE_QUESTIONS } from "./quizdataMore";
 export interface QuizQuestion {
   q: string;
   options: string[];
