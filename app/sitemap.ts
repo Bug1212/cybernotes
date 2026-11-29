@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/siteConfig";
+// import { supabasePublic } from "@/lib/supabasePublic";
 import { supabaseRead } from "@/lib/supabaseRead";
 import { QUIZ_CATEGORIES } from "@/lib/quizData";
 
