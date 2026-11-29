@@ -37,8 +37,5 @@ async function handle(req: NextRequest) {
 
 // GET for schedulers, POST for manual runs.
 export const GET = handle;
-<<<<<<< HEAD
 export const POST = handle;
-=======
-export const POST = handle;
->>>>>>> main
+

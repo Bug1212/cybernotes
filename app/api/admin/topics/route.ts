@@ -47,8 +47,5 @@ export async function POST(req: NextRequest) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ topic: data }, { status: 201 });
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> main
+
