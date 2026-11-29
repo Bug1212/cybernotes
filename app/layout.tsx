@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-<<<<<<< HEAD
-import "./globals.css";
-=======
 import './globals.css';
->>>>>>> main
 import "./theme.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
