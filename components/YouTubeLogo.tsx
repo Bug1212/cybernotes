@@ -10,8 +10,4 @@ export default function YouTubeLogo({ className = "h-6" }: { className?: string 
   if (!ok) return <span className="font-semibold">YouTube</span>;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src="/youtube/youtube-logo.png" alt="YouTube" className={`inline-block w-auto ${className}`} onError={() => setOk(false)} />;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> main
