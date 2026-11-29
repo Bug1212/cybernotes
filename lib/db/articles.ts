@@ -28,7 +28,7 @@ export async function getPublishedArticles(): Promise<Article[]> {
     .eq("status", "published")
     .order("published_at", { ascending: false });
 
-  if (error) throw new Error(`getPublishedArticles: ${error.message}`);
+  if (error) throw new ContentError(`getPublishedArticles: ${error.message}`);
   return (data ?? []).map(mapArticle);
 }
 
@@ -40,7 +40,7 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
     .eq("status", "published")
     .maybeSingle();
 
-  if (error) throw new Error(`getArticleBySlug: ${error.message}`);
+  if (error) throw new ContentError(`getArticleBySlug: ${error.message}`);
   return data ? mapArticle(data) : null;
 }
 
@@ -52,6 +52,6 @@ export async function getArticlesByTopic(topicSlug: string): Promise<Article[]> 
     .eq("status", "published")
     .order("published_at", { ascending: false });
 
-  if (error) throw new Error(`getArticlesByTopic: ${error.message}`);
+  if (error) throw new ContentError(`getArticlesByTopic: ${error.message}`);
   return (data ?? []).map(mapArticle);
 }

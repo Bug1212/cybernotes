@@ -12,7 +12,7 @@
 export const siteConfig = {
   name: "CyberNotes",
   url: "https://cybernotes.in",
-  contactEmail: "contact@cybernotes.in", // MUST be a real inbox you monitor (reviewers may email it)
+  contactEmail: "devopsmechanic@gmail.com", // MUST be a real inbox you monitor (reviewers may email it)
   ownerName: "CyberNotes Editorial Team", // TODO: your name / business name
   jurisdiction: "India", // governing law in the Terms
   lastUpdated: "November 22, 2026",

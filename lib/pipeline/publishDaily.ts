@@ -29,7 +29,7 @@ export async function publishOneDaily() {
     .eq("status", "draft") // 'draft' = passed the automated fact-check; 'in_review' = flagged, never auto-published
     .order("generated_at", { ascending: false })
     .limit(10);
-  if (error) throw new Error(`publishOneDaily: ${error.message}`);
+  if (error) throw new ContentError(`publishOneDaily: ${error.message}`);
 
   const rejected: string[] = [];
   for (const c of candidates ?? []) {
@@ -53,7 +53,7 @@ export async function publishOneDaily() {
       })
       .eq("id", c.id)
       .eq("status", "draft");
-    if (upErr) throw new Error(`publishOneDaily: ${upErr.message}`);
+    if (upErr) throw new ContentError(`publishOneDaily: ${upErr.message}`);
     return { published: c.slug as string, reason: "passed quality gate", rejected };
   }
   return { published: null, reason: "no draft passed the quality gate", rejected };

@@ -40,7 +40,7 @@ export async function fetchAllSources(): Promise<FetchedItem[]> {
     .select("id, url, kind")
     .eq("enabled", true);
 
-  if (error) throw new Error(`Failed to load sources: ${error.message}`);
+  if (error) throw new ContentError(`Failed to load sources: ${error.message}`);
   if (!sources?.length) return [];
 
   const results: FetchedItem[] = [];
@@ -111,6 +111,6 @@ export async function storeRawArticles(items: FetchedItem[]) {
     .upsert(rows, { onConflict: "content_hash", ignoreDuplicates: true })
     .select();
 
-  if (error) throw new Error(`Failed to store raw articles: ${error.message}`);
+  if (error) throw new ContentError(`Failed to store raw articles: ${error.message}`);
   return data ?? [];
 }

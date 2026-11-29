@@ -6,6 +6,9 @@ import { verifyCommands } from "./verifyCommands";
 
 const GH = "https://api.github.com";
 const MAX_ATTEMPTS = 3;
+// Only problems with the generated CONTENT count toward the 3 attempts. Outages, a bad API key or
+// rate limits are not the tool's fault, so they never use up an attempt.
+class ContentError extends Error {}
 
 const DEFENSIVE_NOTE =
   "Use this tool only on systems and networks you own or have explicit written permission to test. " +

@@ -17,7 +17,7 @@ export async function getTopics(): Promise<Topic[]> {
     .select("*")
     .order("sort_order", { ascending: true });
 
-  if (error) throw new Error(`getTopics: ${error.message}`);
+  if (error) throw new ContentError(`getTopics: ${error.message}`);
   return (data ?? []).map(mapTopic);
 }
 
@@ -28,6 +28,6 @@ export async function getTopicBySlug(slug: string): Promise<Topic | null> {
     .eq("slug", slug)
     .maybeSingle();
 
-  if (error) throw new Error(`getTopicBySlug: ${error.message}`);
+  if (error) throw new ContentError(`getTopicBySlug: ${error.message}`);
   return data ? mapTopic(data) : null;
 }

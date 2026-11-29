@@ -31,7 +31,7 @@ export default function TopicsClient() {
     setError(null);
     try {
       const res = await fetch("/api/admin/topics", { headers: { Authorization: `Bearer ${t}` } });
-      if (!res.ok) throw new Error((await res.json()).error ?? `HTTP ${res.status}`);
+      if (!res.ok) throw new ContentError((await res.json()).error ?? `HTTP ${res.status}`);
       const { topics } = await res.json();
       setTopics(topics);
     } catch (err) {
@@ -56,7 +56,7 @@ export default function TopicsClient() {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error((await res.json()).error ?? `HTTP ${res.status}`);
+      if (!res.ok) throw new ContentError((await res.json()).error ?? `HTTP ${res.status}`);
       setForm(emptyForm);
       setShowAddForm(false);
       load(token);
@@ -92,7 +92,7 @@ export default function TopicsClient() {
           sort_order: editForm.sort_order,
         }),
       });
-      if (!res.ok) throw new Error((await res.json()).error ?? `HTTP ${res.status}`);
+      if (!res.ok) throw new ContentError((await res.json()).error ?? `HTTP ${res.status}`);
       setEditingSlug(null);
       load(token);
     } catch (err) {
@@ -109,7 +109,7 @@ export default function TopicsClient() {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!res.ok) throw new Error((await res.json()).error ?? `HTTP ${res.status}`);
+      if (!res.ok) throw new ContentError((await res.json()).error ?? `HTTP ${res.status}`);
       load(token);
     } catch (err) {
       setError((err as Error).message);
