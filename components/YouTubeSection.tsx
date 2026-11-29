@@ -58,8 +58,4 @@ export default function YouTubeSection() {
       </p>
     </section>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> main
