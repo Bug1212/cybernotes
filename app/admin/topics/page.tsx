@@ -1,4 +1,4 @@
-import AdminNav from "@/components/AdminNav";
+import AdminNav from "@/components/admin/AdminNav";
 import TopicsClient from "./TopicsClient";
 
 export const metadata = {
