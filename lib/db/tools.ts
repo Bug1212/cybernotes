@@ -19,7 +19,7 @@ function mapTool(row: any): Tool {
 
 export async function getTools(): Promise<Tool[]> {
   const { data, error } = await supabaseRead.from("tools").select("*").order("name", { ascending: true });
-  if (error) throw new Error(`getTools: ${error.message}`);
+  if (error) throw new ContentError(`getTools: ${error.message}`);
   return (data ?? []).map(mapTool);
 }
 
@@ -29,12 +29,12 @@ export async function getToolsByCategory(category: string): Promise<Tool[]> {
     .select("*")
     .eq("category", category)
     .order("name", { ascending: true });
-  if (error) throw new Error(`getToolsByCategory: ${error.message}`);
+  if (error) throw new ContentError(`getToolsByCategory: ${error.message}`);
   return (data ?? []).map(mapTool);
 }
 
 export async function getToolBySlug(slug: string): Promise<Tool | null> {
   const { data, error } = await supabaseRead.from("tools").select("*").eq("slug", slug).maybeSingle();
-  if (error) throw new Error(`getToolBySlug: ${error.message}`);
+  if (error) throw new ContentError(`getToolBySlug: ${error.message}`);
   return data ? mapTool(data) : null;
 }

@@ -18,7 +18,7 @@ function getServiceRoleClient(): SupabaseClient {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!url || !key) {
-    throw new Error(
+    throw new ContentError(
       "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY env vars. See .env.example."
     );
   }

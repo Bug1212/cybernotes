@@ -48,7 +48,7 @@ export default function ReviewClient() {
       const res = await fetch("/api/admin/articles?status=draft,in_review,approved", {
         headers: { Authorization: `Bearer ${t}` },
       });
-      if (!res.ok) throw new Error((await res.json()).error ?? `HTTP ${res.status}`);
+      if (!res.ok) throw new ContentError((await res.json()).error ?? `HTTP ${res.status}`);
       const { articles, debug } = await res.json();
       setArticles(articles);
       setDebug(debug ?? null);
@@ -94,7 +94,7 @@ export default function ReviewClient() {
           case_number: form.case_number || null,
         }),
       });
-      if (!res.ok) throw new Error((await res.json()).error ?? `HTTP ${res.status}`);
+      if (!res.ok) throw new ContentError((await res.json()).error ?? `HTTP ${res.status}`);
       setForm(emptyForm);
       setShowAddForm(false);
       load(token);

@@ -30,12 +30,12 @@ export async function getCves(): Promise<CVE[]> {
     .select("*")
     .order("published_date", { ascending: false })
     .limit(300);
-  if (error) throw new Error(`getCves: ${error.message}`);
+  if (error) throw new ContentError(`getCves: ${error.message}`);
   return (data ?? []).map(mapCve);
 }
 
 export async function getCveBySlug(slug: string): Promise<CVE | null> {
   const { data, error } = await supabaseRead.from("cves").select("*").eq("slug", slug).maybeSingle();
-  if (error) throw new Error(`getCveBySlug: ${error.message}`);
+  if (error) throw new ContentError(`getCveBySlug: ${error.message}`);
   return data ? mapCve(data) : null;
 }

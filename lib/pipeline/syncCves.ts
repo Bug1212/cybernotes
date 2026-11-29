@@ -38,7 +38,7 @@ async function getJson(url: string, headers: Record<string, string> = {}) {
   const t = setTimeout(() => ctrl.abort(), 20_000);
   try {
     const res = await fetch(url, { headers: { "User-Agent": "CyberNotesBot/1.0", ...headers }, signal: ctrl.signal, cache: "no-store" });
-    if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+    if (!res.ok) throw new ContentError(`${url} → HTTP ${res.status}`);
     return await res.json();
   } finally {
     clearTimeout(t);

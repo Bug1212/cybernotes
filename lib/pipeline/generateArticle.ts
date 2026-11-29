@@ -56,7 +56,7 @@ async function nextCaseNumber(): Promise<string> {
     .order("case_number", { ascending: false })
     .limit(1);
 
-  if (error) throw new Error(`Failed to read last case number: ${error.message}`);
+  if (error) throw new ContentError(`Failed to read last case number: ${error.message}`);
 
   const last = data?.[0]?.case_number as string | undefined;
   const lastNum = last ? parseInt(last.replace("CN-", ""), 10) : 0;
@@ -65,7 +65,7 @@ async function nextCaseNumber(): Promise<string> {
 
 async function getTopicListForPrompt(): Promise<string> {
   const { data, error } = await supabaseAdmin.from("topics").select("slug, description");
-  if (error) throw new Error(`Failed to load topics: ${error.message}`);
+  if (error) throw new ContentError(`Failed to load topics: ${error.message}`);
   return (data ?? []).map((t) => `${t.slug}: ${t.description}`).join("\n");
 }
 
@@ -116,7 +116,7 @@ export async function generateFromRawArticle(raw: RawArticleRow) {
     .select()
     .single();
 
-  if (error) throw new Error(`Failed to store generated article: ${error.message}`);
+  if (error) throw new ContentError(`Failed to store generated article: ${error.message}`);
 
   await supabaseAdmin.from("raw_articles").update({ status: "processed" }).eq("id", raw.id);
 
@@ -132,7 +132,7 @@ export async function generatePendingArticles(limit = 3) {
     .order("fetched_at", { ascending: true })
     .limit(limit);
 
-  if (error) throw new Error(`Failed to load pending raw articles: ${error.message}`);
+  if (error) throw new ContentError(`Failed to load pending raw articles: ${error.message}`);
   if (!pending?.length) return [];
 
   const results = [];
