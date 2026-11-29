@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAdminToken } from "@/lib/useAdminToken";
-import { TOOL_CATEGORIES } from "../../../lib/toolCategories";
+import { TOOL_CATEGORIES } from "@/lib/toolCategories";
 
 interface Tool {
   slug: string;

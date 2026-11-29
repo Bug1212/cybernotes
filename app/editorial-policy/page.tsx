@@ -50,6 +50,12 @@ export default function EditorialPolicy() {
         <li>
           <strong>Attribution.</strong> AI-assisted articles link to their primary sources.
         </li>
+        <li>
+          <strong>Tool pages and CVE entries.</strong> CVE entries are imported from the U.S. NIST National
+          Vulnerability Database and CISA&rsquo;s Known Exploited Vulnerabilities catalog. Some tool pages are
+          generated from a project&rsquo;s public documentation, and every command shown must appear in that
+          documentation or the page is not published. We correct or remove any page found to be wrong.
+        </li>
       </ul>
 
       <h2>3. Sources</h2>

@@ -1,12 +1,10 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   body {
-    background-color: theme('colors.paper');
-    color: theme('colors.ink');
-    font-family: theme('fontFamily.serif');
+    @apply bg-paper text-ink font-serif;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
@@ -42,7 +40,9 @@
   .stamp {
     @apply font-mono border-[3px] px-4 py-2 inline-block -rotate-6 select-none;
   }
-  @layer components {
+}
+
+@layer components {
   /* Typography for markdown article/tool/CVE bodies rendered via ReactMarkdown.
      Referenced as `prose-content` on article/tool/cve detail pages but never
      actually defined before — this is why headings, lists, and bold text had
@@ -99,5 +99,4 @@
   .prose-content th {
     @apply bg-paper-dark font-mono text-xs uppercase tracking-wide;
   }
-}
 }

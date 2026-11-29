@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { QuizCategory } from "@/lib/quizData";
 
 export default function QuizClient({ category }: { category: QuizCategory }) {
-  const total = category.questions.length;
-  const [order, setOrder] = useState<number[]>(() => category.questions.map((_, i) => i));
+  const perRun = category.perRun ?? category.questions.length;
+  const pick = () => category.questions.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, perRun);
+  const [order, setOrder] = useState<number[]>([]);
+  useEffect(() => setOrder(pick()), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const total = order.length;
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -31,14 +34,15 @@ export default function QuizClient({ category }: { category: QuizCategory }) {
   }
   function restart() {
     // shuffle question order for a fresh attempt
-    const o = category.questions.map((_, i) => i).sort(() => Math.random() - 0.5);
-    setOrder(o);
+    setOrder(pick());
     setIdx(0);
     setPicked(null);
     setScore(0);
     setMissed([]);
     setDone(false);
   }
+
+  if (order.length === 0) return <p className="text-ink-soft">Loading quiz…</p>;
 
   if (done) {
     const pct = Math.round((score / total) * 100);

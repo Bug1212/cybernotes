@@ -1,5 +1,5 @@
-import AdminNav from "../../../components/admin/AdminNav";
-import ToolsClient from "../tools/ToolsAdminClient";
+import AdminNav from "@/components/admin/AdminNav";
+import ToolsClient from "./ToolsClient";
 
 export const metadata = {
   title: "Tools — CyberNotes Admin",
@@ -16,6 +16,7 @@ export default function ToolsAdminPage() {
           Reconnaissance, pentesting, forensics, SOC — every category from the original spec.
           Anything saved here is live on <code className="font-mono text-xs">/tools</code> immediately,
           no review queue (unlike AI-generated articles, these are hand-entered by you).
+        
         </p>
         <ToolsClient />
       </div>

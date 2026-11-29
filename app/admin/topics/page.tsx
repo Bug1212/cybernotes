@@ -1,5 +1,7 @@
+
 import AdminNav from "../../../components/admin/AdminNav";
 import TopicsClient from "../topics/TopicsClient";
+
 
 export const metadata = {
   title: "Topics — CyberNotes Admin",

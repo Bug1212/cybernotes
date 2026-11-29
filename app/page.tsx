@@ -31,6 +31,11 @@ export default async function Home() {
     getSiteStats(),
   ]);
   const [featured, ...rest] = articles;
+  const topicCounts = new Map<string, number>();
+  articles.forEach((a) => topicCounts.set(a.topicSlug, (topicCounts.get(a.topicSlug) ?? 0) + 1));
+  const shownTopics = [...topics]
+    .sort((a, b) => (topicCounts.get(b.slug) ?? 0) - (topicCounts.get(a.slug) ?? 0) || a.sortOrder - b.sortOrder)
+    .slice(0, 8);
   const featuredTopic = featured ? topics.find((t) => t.slug === featured.topicSlug) : undefined;
   const readMins = featured ? Math.max(1, Math.round(featured.body.split(/\s+/).length / 200)) : 0;
   const domain = siteConfig.url.replace(/^https?:\/\//, "");
@@ -133,7 +138,7 @@ export default async function Home() {
         <h2 className="text-2xl mb-6">Topic Hubs</h2>
         <p className="cn-sub cn-only-colorful">Pick a path and read at the level you're cleared for.</p>
         <div className="grid sm:grid-cols-2 gap-6 mb-4">
-          {topics.map((t) => (
+          {shownTopics.map((t) => (
             <Link key={t.slug} href={`/topics/${t.slug}`} className="hub-card">
               <div className="cn-hub-icon cn-only-colorful" aria-hidden="true">{iconFor(t.slug)}</div>
               <div className="flex items-center justify-between mb-2">
@@ -144,6 +149,7 @@ export default async function Home() {
             </Link>
           ))}
         </div>
+        <p className="mt-2"><Link href="/topics" className="font-mono text-sm underline">View all {topics.length} topics &rarr;</Link></p>
       </section>
 
       <section className="cn-two cn-only-colorful">

@@ -1,5 +1,5 @@
-import ReviewClient from "./ReviewClient";
 import AdminNav from "@/components/admin/AdminNav";
+import ReviewClient from "./ReviewClient";
 
 export const metadata = {
   title: "Review Queue — CyberNotes Admin",

@@ -1,5 +1,5 @@
 import AdminNav from "@/components/admin/AdminNav";
-import CvesClient from "../cves/CvesAdminClient";
+import CvesClient from "./CvesClient";
 
 export const metadata = {
   title: "CVEs — CyberNotes Admin",

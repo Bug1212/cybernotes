@@ -1,3 +1,5 @@
+import { GLOSSARY } from "./glossaryData";
+import { MORE_QUESTIONS } from "./quizdataMore";
 export interface QuizQuestion {
   q: string;
   options: string[];
@@ -5,6 +7,7 @@ export interface QuizQuestion {
   explain: string;
 }
 export interface QuizCategory {
+  perRun?: number; // if set, each attempt uses this many random questions
   slug: string;
   title: string;
   blurb: string;
@@ -12,7 +15,7 @@ export interface QuizCategory {
   questions: QuizQuestion[];
 }
 
-export const QUIZ_CATEGORIES: QuizCategory[] = [
+const BASE_CATEGORIES: QuizCategory[] = [
   {
     slug: "networking",
     title: "Networking",
@@ -96,6 +99,40 @@ export const QUIZ_CATEGORIES: QuizCategory[] = [
       { q: "What does `nmap -sn 192.168.1.0/24` do?", options: ["Scans all 65,535 ports", "Discovers live hosts without port scanning", "Detects the operating system", "Runs vulnerability scripts"], answer: 1, explain: "`-sn` performs a ping sweep to list live hosts on the subnet — a common first step before deeper scanning." },
       { q: "A vulnerability with a CVSS base score of 9.5 is rated…", options: ["Low", "Medium", "High", "Critical"], answer: 3, explain: "CVSS v3 ranges: 0.1–3.9 Low, 4.0–6.9 Medium, 7.0–8.9 High, 9.0–10.0 Critical." },
     ],
+  },
+];
+
+// Deterministic pseudo-random so server and browser build identical questions.
+const h = (a: number, b: number) => ((a * 2654435761 + b * 40503) >>> 0) % 1000003;
+
+// "Which term matches this definition?" questions built from the glossary: they grow with it.
+function glossaryQuestions(): QuizQuestion[] {
+  return GLOSSARY.map((t, i) => {
+    const same = GLOSSARY.filter((o) => o.term !== t.term && o.category === t.category);
+    const rest = GLOSSARY.filter((o) => o.term !== t.term && o.category !== t.category);
+    const pick = (arr: typeof GLOSSARY, n: number) => [...arr].sort((a, b) => h(i, GLOSSARY.indexOf(a)) - h(i, GLOSSARY.indexOf(b))).slice(0, n);
+    const distractors = [...pick(same, 3), ...pick(rest, 3)].slice(0, 3).map((o) => o.term);
+    const options = [...distractors];
+    const at = h(i, 7) % 4;
+    options.splice(at, 0, t.term);
+    return {
+      q: `Which term matches this definition? \u201c${t.definition}\u201d`,
+      options,
+      answer: at,
+      explain: `${t.term}: ${t.definition} Example: ${t.example}`,
+    };
+  });
+}
+
+export const QUIZ_CATEGORIES: QuizCategory[] = [
+  ...BASE_CATEGORIES.map((c) => ({ ...c, questions: [...c.questions, ...(MORE_QUESTIONS[c.slug] ?? [])] })),
+  {
+    slug: "glossary",
+    title: "Glossary Challenge",
+    blurb: "Match the definition to the term. A fresh random set every attempt.",
+    icon: "🧠",
+    perRun: 15,
+    questions: glossaryQuestions(),
   },
 ];
 

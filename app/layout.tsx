@@ -1,20 +1,30 @@
+
 import type { Metadata } from "next";
-import './globals.css';
+import "./globals.css";
 import "./theme.css";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
   title: "CyberNotes — Cybersecurity, Plainly Explained",
   description:
     "Complex cybersecurity topics, taught simply. Learning paths, articles, OSINT, web security, and more.",
 };
 
 // Runs before first paint: re-applies the visitor's saved Classic/Colorful choice.
-const themeInit = `try{if(localStorage.getItem('cybernotes-theme')==='colorful'){document.documentElement.setAttribute('data-theme','colorful')}}catch(e){}`;
+const themeInit = `try {
+  if (localStorage.getItem('cybernotes-theme') === 'colorful') {
+    document.documentElement.setAttribute('data-theme', 'colorful');
+  }
+} catch (e) {}`;
 
 export default function RootLayout({
   children,
@@ -22,7 +32,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // suppressHydrationWarning: the script below may set data-theme before React hydrates.
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
@@ -31,9 +40,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
+
       <body>
         <Header />
-        <main className="max-w-4xl mx-auto px-6 py-12">{children}</main>
+        <main className="max-w-4xl mx-auto px-6 py-12">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ClearanceBadge from "@/components/ClearanceBadge";
 import CaseFileCard from "@/components/CaseFileCard";
@@ -23,9 +24,14 @@ export default async function TopicPage({ params }: { params: { slug: string } }
       {topicArticles.length > 0 ? (
         topicArticles.map((a) => <CaseFileCard key={a.slug} article={a} />)
       ) : (
-        <p className="text-ink-soft font-mono text-sm">
-          No case files filed under this topic yet.
-        </p>
+        <div className="border border-line bg-paper-dark rounded p-5 text-sm">
+          <p className="mb-2">No case files on <strong>{topic.title}</strong> yet &mdash; new case files are published every day, so this hub fills up over time.</p>
+          <p className="text-ink-soft">
+            Meanwhile: <Link href="/glossary" className="underline">browse the glossary</Link>,{" "}
+            <Link href="/quizzes" className="underline">take a quiz</Link> or follow a{" "}
+            <Link href="/learning-paths" className="underline">learning path</Link>.
+          </p>
+        </div>
       )}
     </div>
   );

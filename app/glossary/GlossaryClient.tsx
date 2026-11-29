@@ -65,6 +65,23 @@ export default function GlossaryClient({ terms, categories }: { terms: GlossaryT
             </div>
             <p className="text-ink-soft mb-2">{t.definition}</p>
             <p className="text-sm"><span className="font-mono text-xs uppercase text-ink-soft">Example: </span>{t.example}</p>
+            {(t.explain || t.defend) && (
+              <details className="mt-3 group">
+                <summary className="cursor-pointer font-mono text-xs uppercase tracking-wide text-clearance">Read the full explanation</summary>
+                {t.explain && (
+                  <div className="mt-2 border-l-4 border-l-clearance bg-paper-dark pl-4 pr-3 py-3 text-sm">
+                    <p className="font-mono text-xs uppercase text-ink-soft mb-1">How it works</p>
+                    <p>{t.explain}</p>
+                  </div>
+                )}
+                {t.defend && (
+                  <div className="mt-2 border-l-4 border-l-moss bg-paper-dark pl-4 pr-3 py-3 text-sm">
+                    <p className="font-mono text-xs uppercase text-ink-soft mb-1">How to defend</p>
+                    <p>{t.defend}</p>
+                  </div>
+                )}
+              </details>
+            )}
           </article>
         ))}
         {filtered.length === 0 && (
