@@ -38,4 +38,8 @@ export async function DELETE(req: NextRequest, { params }: { params: { slug: str
   const { error } = await supabaseAdmin.from("topics").delete().eq("slug", params.slug);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ success: true });
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> main

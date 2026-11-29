@@ -1,8 +1,13 @@
+<<<<<<< HEAD
 import { DEEP } from "./glossaryDeep";
 export type GlossaryLevel = "Beginner" | "Intermediate" | "Advanced";
 export interface GlossaryTerm {
   explain?: string; // longer explanation (from glossaryDeep.ts)
   defend?: string; // how to defend / respond
+=======
+export type GlossaryLevel = "Beginner" | "Intermediate" | "Advanced";
+export interface GlossaryTerm {
+>>>>>>> main
   term: string;
   category: string;
   level: GlossaryLevel;
@@ -96,7 +101,11 @@ const rows: Row[] = [
 ];
 
 export const GLOSSARY: GlossaryTerm[] = rows
+<<<<<<< HEAD
   .map(([term, category, level, definition, example]) => ({ term, category, level, definition, example, explain: DEEP[term]?.explain, defend: DEEP[term]?.defend }))
+=======
+  .map(([term, category, level, definition, example]) => ({ term, category, level, definition, example }))
+>>>>>>> main
   .sort((a, b) => a.term.localeCompare(b.term));
 
 export const GLOSSARY_CATEGORIES = Array.from(new Set(GLOSSARY.map((t) => t.category))).sort();

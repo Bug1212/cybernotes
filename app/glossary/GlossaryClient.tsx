@@ -65,6 +65,7 @@ export default function GlossaryClient({ terms, categories }: { terms: GlossaryT
             </div>
             <p className="text-ink-soft mb-2">{t.definition}</p>
             <p className="text-sm"><span className="font-mono text-xs uppercase text-ink-soft">Example: </span>{t.example}</p>
+<<<<<<< HEAD
             {(t.explain || t.defend) && (
               <details className="mt-3 group">
                 <summary className="cursor-pointer font-mono text-xs uppercase tracking-wide text-clearance">Read the full explanation</summary>
@@ -82,6 +83,8 @@ export default function GlossaryClient({ terms, categories }: { terms: GlossaryT
                 )}
               </details>
             )}
+=======
+>>>>>>> main
           </article>
         ))}
         {filtered.length === 0 && (

@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 import AdminNav from "@/components/admin/AdminNav";
 import TopicsClient from "./TopicsClient";
+=======
+import AdminNav from "../../../components/admin/AdminNav";
+import TopicsClient from "../topics/TopicsClient";
+>>>>>>> main
 
 export const metadata = {
   title: "Topics — CyberNotes Admin",
@@ -20,4 +25,8 @@ export default function TopicsAdminPage() {
       </div>
     </main>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> main

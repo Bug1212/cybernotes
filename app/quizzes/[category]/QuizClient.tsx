@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import type { QuizCategory } from "@/lib/quizData";
 
@@ -10,6 +11,14 @@ export default function QuizClient({ category }: { category: QuizCategory }) {
   const [order, setOrder] = useState<number[]>([]);
   useEffect(() => setOrder(pick()), []); // eslint-disable-line react-hooks/exhaustive-deps
   const total = order.length;
+=======
+import { useState } from "react";
+import type { QuizCategory } from "@/lib/quizData";
+
+export default function QuizClient({ category }: { category: QuizCategory }) {
+  const total = category.questions.length;
+  const [order, setOrder] = useState<number[]>(() => category.questions.map((_, i) => i));
+>>>>>>> main
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -34,7 +43,12 @@ export default function QuizClient({ category }: { category: QuizCategory }) {
   }
   function restart() {
     // shuffle question order for a fresh attempt
+<<<<<<< HEAD
     setOrder(pick());
+=======
+    const o = category.questions.map((_, i) => i).sort(() => Math.random() - 0.5);
+    setOrder(o);
+>>>>>>> main
     setIdx(0);
     setPicked(null);
     setScore(0);
@@ -42,8 +56,11 @@ export default function QuizClient({ category }: { category: QuizCategory }) {
     setDone(false);
   }
 
+<<<<<<< HEAD
   if (order.length === 0) return <p className="text-ink-soft">Loading quiz…</p>;
 
+=======
+>>>>>>> main
   if (done) {
     const pct = Math.round((score / total) * 100);
     return (
@@ -131,4 +148,8 @@ export default function QuizClient({ category }: { category: QuizCategory }) {
       </div>
     </div>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> main
